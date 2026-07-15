@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Services | Tabs & Accordion</title>
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: whitesmoke;
+            color: black;
+            padding: 40px 20px;
+        }
+
+        /* ---------- MAIN CONTAINER ---------- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        /* ---------- HEADER ---------- */
+        .page-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .page-header h1 {
+            font-size: 2.6rem;
+            color: black;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: gray;
+            font-size: 1.1rem;
+        }
+
+        /* ======================================== */
+        /* ---------- TABS (Desktop) ---------- */
+        /* ======================================== */
+
+        .tabs-container {
+            display: block;
+        }
+
+        /* Tab Buttons */
+        .tab-buttons {
+            display: flex;
+            gap: 8px;
+            border-bottom: 3px solid lightgray;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 14px 28px;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: gray;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -3px;
+            transition: all 0.3s ease;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .tab-btn:hover {
+            color: black;
+            background: whitesmoke;
+        }
+
+        .tab-btn.active {
+            color: black;
+            border-bottom-color: gold;
+            background: whitesmoke;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            padding: 20px 5px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tab-content h2 {
+            font-size: 1.8rem;
+            color: black;
+            margin-bottom: 12px;
+        }
+
+        .tab-content p {
+            color: gray;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .tab-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tab-content ul li {
+            padding: 8px 0;
+            padding-left: 28px;
+            position: relative;
+            color: darkslategray;
+            border-bottom: 1px solid whitesmoke;
+        }
+
+        .tab-content ul li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: gold;
+            font-weight: 700;
+        }
+
+        .tab-content .service-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* ======================================== */
+        /* ---------- ACCORDION (Mobile) ---------- */
+        /* ======================================== */
+
+        .accordion-container {
+            display: none;
+        }
+
+        .accordion-item {
+            border: 2px solid lightgray;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: darkgray;
+        }
+
+        .accordion-header {
+            padding: 18px 22px;
+            background: whitesmoke;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: black;
+            transition: background 0.3s ease;
+            user-select: none;
+        }
+
+        .accordion-header:hover {
+            background: lightgray;
+        }
+
+        .accordion-header .icon {
+            font-size: 1.8rem;
+            margin-right: 12px;
+        }
+
+        .accordion-header .arrow {
+            font-size: 1.4rem;
+            transition: transform 0.3s ease;
+            color: gray;
+        }
+
+        .accordion-item.active .accordion-header .arrow {
+            transform: rotate(180deg);
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 22px;
+        }
+
+        .accordion-item.active .accordion-body {
+            max-height: 400px;
+            padding: 0 22px 20px;
+        }
+
+        .accordion-body p {
+            color: gray;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .accordion-body ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .accordion-body ul li {
+            padding: 6px 0;
+            padding-left: 28px;
+            position: relative;
+            color: darkslategray;
+        }
+
+        .accordion-body ul li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: gold;
+            font-weight: 700;
+        }
+
+        /* ======================================== */
+        /* ---------- RESPONSIVE ---------- */
+        /* ======================================== */
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px 20px;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .tabs-container {
+                display: none;
+            }
+            .accordion-container {
+                display: block;
+            }
+
+            .tab-btn {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 18px 12px;
+            }
+
+            .page-header h1 {
+                font-size: 1.6rem;
+            }
+
+            .accordion-header {
+                padding: 14px 16px;
+                font-size: 1rem;
+            }
+
+            .accordion-body {
+                padding: 0 16px;
+            }
+            .accordion-item.active .accordion-body {
+                padding: 0 16px 16px;
+            }
+
+            .tab-btn {
+                padding: 8px 14px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .accordion-container {
+                display: none !important;
+            }
+            .tabs-container {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="page-header">
+            <h1>🚀 Our Services</h1>
+            <p>Click a tab to explore — on mobile, tap to expand.</p>
+        </header>
+
+        <!-- ======================================== -->
+        <!-- TABS (Desktop) -->
+        <!-- ======================================== -->
+        <div class="tabs-container" id="tabsContainer">
+
+            <!-- Tab Buttons -->
+            <div class="tab-buttons" id="tabButtons">
+                <button class="tab-btn active" data-tab="tab1">🌐 Web Dev</button>
+                <button class="tab-btn" data-tab="tab2">📱 Mobile Apps</button>
+                <button class="tab-btn" data-tab="tab3">🤖 AI Solutions</button>
+                <button class="tab-btn" data-tab="tab4">⚙️ Python Automation</button>
+            </div>
+
+            <!-- Tab Content 1 -->
+            <div id="tabContent1" class="tab-content active">
+                <span class="service-icon">🌐</span>
+                <h2>Web Development</h2>
+                <p>Custom websites, web applications, and e-commerce platforms built with modern technologies like React, Vue, and Node.js.</p>
+                <ul>
+                    <li>Responsive & Mobile-First Design</li>
+                    <li>CMS Integration (WordPress, Sanity)</li>
+                    <li>Performance Optimization</li>
+                    <li>API Development & Integration</li>
+                </ul>
+            </div>
+
+            <!-- Tab Content 2 -->
+            <div id="tabContent2" class="tab-content">
+                <span class="service-icon">📱</span>
+                <h2>Mobile App Development</h2>
+                <p>Cross-platform mobile applications for iOS and Android using React Native and Flutter.</p>
+                <ul>
+                    <li>Native-Like Performance</li>
+                    <li>Push Notifications</li>
+                    <li>Offline Support</li>
+                    <li>App Store & Play Store Deployment</li>
+                </ul>
+            </div>
+
+            <!-- Tab Content 3 -->
+            <div id="tabContent3" class="tab-content">
+                <span class="service-icon">🤖</span>
+                <h2>AI Solutions</h2>
+                <p>Machine learning, natural language processing, and AI-powered automation to transform your business operations.</p>
+                <ul>
+                    <li>Chatbots & Virtual Assistants</li>
+                    <li>Predictive Analytics</li>
+                    <li>Image & Speech Recognition</li>
+                    <li>Custom AI Model Training</li>
+                </ul>
+            </div>
+
+            <!-- Tab Content 4 -->
+            <div id="tabContent4" class="tab-content">
+                <span class="service-icon">⚙️</span>
+                <h2>Python Automation</h2>
+                <p>Automate repetitive tasks, data processing, and workflows using Python-based solutions.</p>
+                <ul>
+                    <li>Web Scraping & Data Extraction</li>
+                    <li>Automated Reporting</li>
+                    <li>Workflow Orchestration</li>
+                    <li>Integration with APIs & Databases</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- ======================================== -->
+        <!-- ACCORDION (Mobile) -->
+        <!-- ======================================== -->
+        <div class="accordion-container" id="accordionContainer">
+
+            <!-- Item 1 -->
+            <div class="accordion-item active">
+                <div class="accordion-header">
+                    <span><span class="icon">🌐</span> Web Development</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="accordion-body">
+                    <p>Custom websites, web applications, and e-commerce platforms built with modern technologies like React, Vue, and Node.js.</p>
+                    <ul>
+                        <li>Responsive & Mobile-First Design</li>
+                        <li>CMS Integration (WordPress, Sanity)</li>
+                        <li>Performance Optimization</li>
+                        <li>API Development & Integration</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span><span class="icon">📱</span> Mobile App Development</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="accordion-body">
+                    <p>Cross-platform mobile applications for iOS and Android using React Native and Flutter.</p>
+                    <ul>
+                        <li>Native-Like Performance</li>
+                        <li>Push Notifications</li>
+                        <li>Offline Support</li>
+                        <li>App Store & Play Store Deployment</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span><span class="icon">🤖</span> AI Solutions</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="accordion-body">
+                    <p>Machine learning, natural language processing, and AI-powered automation to transform your business operations.</p>
+                    <ul>
+                        <li>Chatbots & Virtual Assistants</li>
+                        <li>Predictive Analytics</li>
+                        <li>Image & Speech Recognition</li>
+                        <li>Custom AI Model Training</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span><span class="icon">⚙️</span> Python Automation</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="accordion-body">
+                    <p>Automate repetitive tasks, data processing, and workflows using Python-based solutions.</p>
+                    <ul>
+                        <li>Web Scraping & Data Extraction</li>
+                        <li>Automated Reporting</li>
+                        <li>Workflow Orchestration</li>
+                        <li>Integration with APIs & Databases</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ============ JAVASCRIPT ============ -->
+    <script>
+        // ========================================
+        // 1. TABS FUNCTIONALITY
+        // ========================================
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabContents = {
+            tab1: document.getElementById('tabContent1'),
+            tab2: document.getElementById('tabContent2'),
+            tab3: document.getElementById('tabContent3'),
+            tab4: document.getElementById('tabContent4')
+        };
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                tabButtons.forEach(b => b.classList.remove('active'));
+
+                // Add active to clicked button
+                this.classList.add('active');
+
+                // Hide all tab contents
+                Object.values(tabContents).forEach(content => {
+                    content.classList.remove('active');
+                });
+
+                // Show the corresponding tab content
+                const tabId = this.getAttribute('data-tab');
+                if (tabContents[tabId]) {
+                    tabContents[tabId].classList.add('active');
+                }
+            });
+        });
+
+        // ========================================
+        // 2. ACCORDION FUNCTIONALITY
+        // ========================================
+        const accordionItems = document.querySelectorAll('.accordion-item');
+
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+
+            header.addEventListener('click', function() {
+                // Toggle active class on this item
+                item.classList.toggle('active');
+
+                // Optional: Close other accordion items
+                // accordionItems.forEach(otherItem => {
+                //     if (otherItem !== item) {
+                //         otherItem.classList.remove('active');
+                //     }
+                // });
+            });
+        });
+
+        console.log('✅ Tabs & Accordion working!');
+    </script>
+
+</body>
+</html>
